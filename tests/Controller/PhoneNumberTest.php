@@ -37,4 +37,14 @@ final class PhoneNumberTest extends WebTestCase
 
         self::assertMatchesRegularExpression('/^\+\d+$/', $data['telephone']);
     }
+
+    public function testTheStructuredDataNamesTheLinkedInPage(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/');
+
+        $data = json_decode($crawler->filter('script[type="application/ld+json"]')->first()->text(), true, flags: JSON_THROW_ON_ERROR);
+
+        self::assertSame(['https://www.linkedin.com/company/krausgebaut'], $data['sameAs']);
+    }
 }

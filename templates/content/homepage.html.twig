@@ -11,6 +11,7 @@
         "url": "{{ url('app_homepage') }}",
         "telephone": "{{ phone_number|replace({' ': ''}) }}",
         "priceRange": "€€",
+        "sameAs": {{ [linkedin_url]|json_encode(constant('JSON_UNESCAPED_SLASHES'))|raw }},
         "areaServed": [
             { "@type": "City", "name": "Erftstadt" },
             { "@type": "City", "name": "Köln" },

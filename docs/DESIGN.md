@@ -19,7 +19,7 @@ The logo in `_logo.html.twig` is gear-brace and wordmark as one lockup; the brac
 
 ## SEO / meta
 
-Centralized in `base.html.twig`. `ProfessionalService` + `Person` JSON-LD in the homepage `structured_data` block. Subpage title scheme: `{Page} · krausgebaut von Marcel Kraus`. Case studies are indexable and listed in the sitemap.
+Centralized in `base.html.twig`. `ProfessionalService` + `Person` JSON-LD in the homepage `structured_data` block; its `sameAs` names the LinkedIn page, whose address lives once in `app.linkedin_url` and feeds the footer too. Subpage title scheme: `{Page} · krausgebaut von Marcel Kraus`. Case studies are indexable and listed in the sitemap.
 
 **The homepage `<title>` (85 characters) and meta description (219) stay as they are**, though search results truncate them.
 

@@ -4,8 +4,10 @@ The light “spec-sheet” look, no dark mode. Tokens, contrast rules and the fa
 
 * **Eyebrow and badge always come from their partial.** The badge is driven by the optional `tag` field in the content JSON.
 * **Hero:** light (`neutral-50`), no photo, the gear oversized and cropped off the right edge as texture, key facts in free-standing chips.
-* **Section rhythm:** light → `neutral-100` → light → dark (`Ablauf`) → light → dark cross-promo; the first dark block arrives late on purpose. `Ablauf` is one padding step shallower (`py-20 lg:py-24`): its steps have no box, so it carries less content and would otherwise hold too much air. `Leistungen` has a sticky title column on the left and cards on the right; every other section stacks its heading above the content.
+* **Section rhythm:** light → light (`Über mich`, set off from `Leistungen` by a top border) → `neutral-100` (`Arbeitsweise`) → light (`Referenzen`) → dark (`Ablauf`) → `neutral-100` (`Kundenstimmen`, only when there are any) → `neutral-50` (`Kontakt`) → dark cross-promo; the first dark block arrives late on purpose. `Ablauf` is one padding step shallower (`py-20 lg:py-24`): its steps have no box, so it carries less content and would otherwise hold too much air. `Leistungen` has a sticky title column on the left and cards on the right; every other section stacks its heading above the content.
+* **`Über mich` carries the one photo of the site**, the square portrait shared with krausgedruckt, left of the text since the portrait looks to the right; the hero stays without one.
 * **`Ablauf` has three steps, not four**, in the sibling's beat: conception and contact are one, because to a client they are one conversation, not two appointments.
+* **A section heading on the homepage is a sentence and ends with its punctuation**; the headings of the legal pages and the footer labels take none.
 * **Principle cards** in `Arbeitsweise` close on a one-word promise from the `note` key, preceded by a dash in the accent color that the template sets.
 * **Mono micro label inside a card** is `text-[0.625rem]`.
 * **Tap targets** in the footer are 40 px (contact rows, `py-2.5`) and 32 px (legal links, `py-2`); the header aims for 44. Both clear the 24 px minimum of WCAG 2.5.8.

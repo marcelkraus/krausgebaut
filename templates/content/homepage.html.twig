@@ -43,7 +43,7 @@
             <div class="max-w-3xl animate-rise">
                 {{ include('partials/_eyebrow.html.twig', { text: 'Internet- & IT-Dienstleistungen' }) }}
                 <h1 class="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight text-neutral-900 sm:text-6xl lg:text-7xl">Gute Software entsteht mit Persönlichkeit.</h1>
-                <p class="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">krausgebaut, das ist Marcel Kraus – Softwareentwickler und IT-Dienstleister aus Erftstadt bei Köln.</p>
+                <p class="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">krausgebaut, das ist Marcel Kraus – Softwareentwickler iOS/Web und Internet- &amp; IT-Dienstleister aus Erftstadt bei Köln.</p>
                 <p class="mt-4 max-w-xl text-lg leading-relaxed text-neutral-600">Von der Website über native iOS-Apps bis zur IT vor Ort: Ich bin Ihr Ansprechpartner.</p>
                 <div class="mt-10 flex flex-wrap items-center gap-4">
                     <a href="#kontakt" class="{{ include('partials/_button_class.html.twig', {}, with_context = false) }}">Jetzt anfragen</a>
@@ -117,6 +117,19 @@
         </div>
     </section>
 
+    <section id="ueber-mich" class="border-t border-neutral-200">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-[20rem_1fr] lg:gap-16 lg:px-8 lg:py-32">
+            <img class="aspect-square w-full max-w-xs rounded-xl border border-neutral-200 object-cover lg:max-w-none" src="{{ asset('images/marcel.jpg') }}" alt="Marcel Kraus" loading="lazy">
+            <div class="max-w-2xl">
+                {{ include('partials/_eyebrow.html.twig', { text: 'Über mich' }) }}
+                <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Der Kraus hinter krausgebaut.</h2>
+                <p class="mt-6 text-lg leading-relaxed text-neutral-600">Mein Name ist Marcel Kraus. Seit rund 30 Jahren beschäftige ich mich mit IT, seit rund 20 Jahren mit dem Web und seit rund 10 Jahren mit Apps für iPhone &amp; Co.</p>
+                <p class="mt-6 text-lg leading-relaxed text-neutral-600">Zuletzt war ich hauptberuflich iOS-Entwickler in Bonn; nebenberuflich habe ich 25 Jahre lang Websites, Apps und IT-Lösungen für meine Kunden gebaut. Jetzt bin ich hauptberuflich ganz für Sie da – mit derselben Sorgfalt, mit der ich meine eigenen digitalen Produkte baue und betreibe.</p>
+                <p class="mt-6 text-lg leading-relaxed text-neutral-600"><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="#kontakt">Lassen Sie uns etwas zusammen bauen.</a> <span class="font-semibold text-neutral-900">Ich freue mich darauf.</span></p>
+            </div>
+        </div>
+    </section>
+
     <section id="arbeitsweise" class="border-y border-neutral-200 bg-neutral-100">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-32">
             <div>
@@ -147,7 +160,7 @@
     <section id="referenzen" class="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:py-32">
         <div class="max-w-2xl">
             {{ include('partials/_eyebrow.html.twig', { text: 'Referenzen' }) }}
-            <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Gebautes im Einsatz</h2>
+            <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Gebautes im Einsatz.</h2>
             <p class="mt-5 text-lg leading-relaxed text-neutral-600">Ob eigene Angebote oder die Projekte meiner Kunden – nachfolgend eine Auswahl von Websites &amp; Apps, die sich im produktiven Einsatz befinden.</p>
         </div>
 
@@ -195,7 +208,7 @@
         <div class="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
             <div class="max-w-2xl">
                 {{ include('partials/_eyebrow.html.twig', { text: 'Ablauf', tone: 'dark' }) }}
-                <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">In drei Schritten zum Ergebnis</h2>
+                <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">In drei Schritten zum Ergebnis.</h2>
             </div>
 
             <ol class="mt-14 grid gap-10 md:grid-cols-3">
@@ -221,7 +234,7 @@
             <div class="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:py-32">
                 <div class="max-w-2xl">
                     {{ include('partials/_eyebrow.html.twig', { text: 'Kundenstimmen' }) }}
-                    <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Was meine Kundinnen und Kunden sagen</h2>
+                    <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Was meine Kundinnen und Kunden sagen.</h2>
                 </div>
                 <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {% for testimonial in testimonials %}
@@ -242,7 +255,7 @@
         <div class="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:py-32">
             <div class="max-w-2xl">
                 {{ include('partials/_eyebrow.html.twig', { text: 'Kontakt' }) }}
-                <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Jetzt anfragen</h2>
+                <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Jetzt anfragen.</h2>
                 <p class="mt-5 text-lg leading-relaxed text-neutral-600">Erzählen Sie mir von Ihrer Idee oder Ihrem Anliegen – am schnellsten geht es über das Formular. Gerne auch für ein persönliches Gespräch.</p>
             </div>
 

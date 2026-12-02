@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+//
+// Loads every page reached by the site's own links from the homepage at every
+// width from 320 to 1600 pixels and fails on a horizontal overflow, so a layout
+// change is checked across the whole range, not only at a mockup's widths.
+
+const { chromium } = require('playwright');
+
+const MIN_WIDTH = 320;
+const MAX_WIDTH = 1600;
+const HEIGHT = 900;
+
+async function main() {
+    const base = new URL(process.argv[2] ?? '');
+    const browser = await chromium.launch();
+    const page = await browser.newPage({ ignoreHTTPSErrors: true });
+    const failures = [];
+    let checked = 0;
+
+    for await (const path of pages(page, base)) {
+        checked++;
+        const widths = [];
+
+        for (let width = MIN_WIDTH; width <= MAX_WIDTH; width++) {
+            await page.setViewportSize({ width, height: HEIGHT });
+
+            if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) {
+                widths.push(width);
+            }
+        }
+
+        console.log(`${widths.length === 0 ? 'ok  ' : 'FAIL'} ${path}`);
+
+        if (widths.length > 0) {
+            failures.push(`${path} overflows at ${ranges(widths)} px`);
+        }
+    }
+
+    await browser.close();
+
+    // A check that reached no page would pass without having looked at anything.
+    if (checked === 0) {
+        console.error('No page was checked.');
+        process.exit(1);
+    }
+
+    if (failures.length > 0) {
+        console.error(failures.join('\n'));
+        process.exit(1);
+    }
+}
+
+// What answers with anything but HTML is no page to lay out.
+async function* pages(page, base) {
+    const seen = new Set(['/']);
+    const queue = ['/'];
+
+    while (queue.length > 0) {
+        const path = queue.shift();
+        const url = new URL(path, base).href;
+
+        // A redirect route hands the visitor to a mail client, a messenger or a
+        // review page, so it is no page to lay out and its target is not ours.
+        // The homepage is followed wherever it leads: behind a sign-in it leads
+        // to the sign-in, the one page there is to lay out.
+        if (path !== '/') {
+            const probe = await page.request.get(url, { maxRedirects: 0 });
+
+            if (probe.status() >= 300 && probe.status() < 400) {
+                continue;
+            }
+        }
+
+        const response = await page.goto(url);
+
+        if (!response.ok()) {
+            throw new Error(`${path} answers ${response.status()}`);
+        }
+
+        if (!(response.headers()['content-type'] ?? '').startsWith('text/html')) {
+            continue;
+        }
+
+        yield path;
+
+        const hrefs = await page.$$eval('a[href]', (links) => links.map((link) => link.href));
+
+        for (const href of hrefs) {
+            const url = new URL(href);
+
+            if (url.origin === base.origin && !seen.has(url.pathname)) {
+                seen.add(url.pathname);
+                queue.push(url.pathname);
+            }
+        }
+    }
+}
+
+function ranges(widths) {
+    const parts = [];
+    let start = widths[0];
+
+    for (let i = 1; i <= widths.length; i++) {
+        if (widths[i] !== widths[i - 1] + 1) {
+            parts.push(start === widths[i - 1] ? `${start}` : `${start}–${widths[i - 1]}`);
+            start = widths[i];
+        }
+    }
+
+    return parts.join(', ');
+}
+
+main().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+});

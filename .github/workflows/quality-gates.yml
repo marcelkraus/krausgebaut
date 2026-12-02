@@ -45,6 +45,12 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Check the coding style
+        run: vendor/bin/php-cs-fixer check --diff
+
+      - name: Check the template style
+        run: vendor/bin/twig-cs-fixer lint templates
+
       - name: Lint Twig
         run: php bin/console lint:twig templates
 
@@ -72,6 +78,18 @@ jobs:
       # incomplete.
       - name: Check the committed stylesheet is current
         run: git diff --exit-code --stat public/css/output.css
+
+      - name: Install the browser for the width check
+        run: npx playwright install --with-deps chromium
+
+      # The built-in server answers every path the file system lacks through
+      # `public/index.php`, so the site needs neither Apache nor ddev here. In
+      # the dev environment, so the tracking code stays off the page.
+      - name: Check every page at every width
+        run: |
+          php -S 127.0.0.1:8000 -t public > /dev/null 2>&1 &
+          for attempt in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8000/ && break; sleep 0.5; done
+          bin/check-widths http://127.0.0.1:8000
 
   # Rolling out is a second job, so it can only start once the gates are
   # green. The key it uses is restricted on the server to exactly one

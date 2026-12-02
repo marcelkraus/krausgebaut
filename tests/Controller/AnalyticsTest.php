@@ -21,7 +21,7 @@ final class AnalyticsTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/impressum', '/datenschutz'] as $path) {
+        foreach (['/datenschutz', '/impressum'] as $path) {
             $client->request('GET', $path);
 
             self::assertResponseIsSuccessful();

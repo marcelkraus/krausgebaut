@@ -14,8 +14,8 @@ final class PhoneNumberTest extends WebTestCase
      */
     public static function pagesWithTheNumber(): iterable
     {
-        yield 'imprint' => ['/impressum'];
         yield 'contact' => ['/'];
+        yield 'imprint' => ['/impressum'];
     }
 
     // The dialable number is derived from the displayed one; a space left in it breaks the call.

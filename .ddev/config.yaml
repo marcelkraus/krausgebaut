@@ -10,4 +10,11 @@ omit_containers: [db]
 nodejs_version: "22"
 use_dns_when_possible: true
 composer_version: "2"
-web_environment: []
+# The browser of `bin/check-widths` lives in ddev's global cache, a volume that
+# outlives the container and that every project shares; the hook fetches it only
+# when the version in `package.json` has none there yet.
+web_environment:
+    - PLAYWRIGHT_BROWSERS_PATH=/mnt/ddev-global-cache/ms-playwright
+hooks:
+    post-start:
+        - exec: npx playwright install chromium

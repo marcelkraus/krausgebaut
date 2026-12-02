@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 #
-# Rolls the checked-out branch out. Run it on the server, inside the
-# application directory.
 # Without -e a failed `composer install` would be followed by a cache rebuild
 # against half-installed dependencies.
 set -euo pipefail
@@ -31,7 +29,7 @@ if ! grep -qE '^MAILER_DSN=.+' .env.local || grep -qE '^MAILER_DSN=null://' .env
 fi
 
 # The value that takes effect is checked, whichever file it comes from.
-for setting in CONTACT_TO CONTACT_FROM; do
+for setting in CONTACT_FROM CONTACT_TO; do
     if [ -z "$(grep -hE "^${setting}=.+" .env.local .env 2>/dev/null | head -1 | cut -d= -f2-)" ]; then
         echo "bin/deploy: neither .env.local nor .env sets ${setting}—aborting." >&2
         exit 1

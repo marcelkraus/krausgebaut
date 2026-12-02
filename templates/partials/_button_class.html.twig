@@ -1,5 +1,5 @@
 {# A class string, so links and <button> share one skin. Petrol is dark, so the
-   hover darkens. Params: size ('default' or 'compact', 44 px high). #}
+   hover darkens. #}
 {%- set size = size|default('default') -%}
 {%- set base = 'inline-flex items-center gap-2 rounded-lg bg-accent font-mono font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-accent-hover' -%}
 {%- set measures = size == 'compact'

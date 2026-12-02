@@ -18,8 +18,8 @@ final class SecurityHeadersListener
         }
 
         $headers = $event->getResponse()->headers;
-        $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('X-Frame-Options', 'DENY');
 
         // Over plain HTTP a browser ignores it, so it is not sent there.

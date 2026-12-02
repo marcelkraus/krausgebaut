@@ -43,7 +43,6 @@ final class ContactRequestTest extends KernelTestCase
 
     public function testEmptyRequestViolatesTheThreeRequiredFields(): void
     {
-        // name, email and message are required; company and phone are not.
         self::assertGreaterThanOrEqual(3, $this->validator()->validate(new ContactRequest())->count());
     }
 

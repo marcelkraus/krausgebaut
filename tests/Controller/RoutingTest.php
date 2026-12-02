@@ -15,12 +15,12 @@ final class RoutingTest extends WebTestCase
      */
     public static function successfulPaths(): iterable
     {
+        yield 'case study schrauberfuchs' => ['/referenzen/schrauberfuchs'];
         yield 'homepage' => ['/'];
         yield 'imprint' => ['/impressum'];
         yield 'privacy' => ['/datenschutz'];
         yield 'robots' => ['/robots.txt'];
         yield 'sitemap' => ['/sitemap.xml'];
-        yield 'case study schrauberfuchs' => ['/referenzen/schrauberfuchs'];
     }
 
     #[DataProvider('successfulPaths')]
@@ -36,7 +36,7 @@ final class RoutingTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/', '/impressum', '/datenschutz', '/referenzen/schrauberfuchs'] as $path) {
+        foreach (['/', '/datenschutz', '/impressum', '/referenzen/schrauberfuchs'] as $path) {
             $crawler = $client->request('GET', $path);
 
             self::assertCount(1, $crawler->filter('h1'), sprintf('%s carries one <h1>', $path));
@@ -68,7 +68,7 @@ final class RoutingTest extends WebTestCase
     {
         foreach (DefaultController::PRINT_EDITIONS as $prefix => $codes) {
             foreach ($codes as $code) {
-                $query = 'mtm_campaign='.DefaultController::PRINT_CAMPAIGNS[$prefix].'&mtm_medium=print&mtm_kwd='.$code;
+                $query = 'mtm_campaign='.DefaultController::PRINT_CAMPAIGNS[$prefix].'&mtm_kwd='.$code.'&mtm_medium=print';
 
                 yield $prefix.'-'.$code => [$prefix.'-'.$code, $query];
             }
@@ -92,9 +92,9 @@ final class RoutingTest extends WebTestCase
      */
     public static function countedAs(): iterable
     {
-        yield 'advertisement in erftstadt aktuell' => ['/s/ad-ea2612', 'mtm_campaign=advertisement&mtm_medium=print&mtm_kwd=ea2612'];
-        yield 'business card' => ['/s/bc-2612', 'mtm_campaign=business-card&mtm_medium=print&mtm_kwd=2612'];
-        yield 'flyer' => ['/s/fl-2612', 'mtm_campaign=flyer&mtm_medium=print&mtm_kwd=2612'];
+        yield 'advertisement in erftstadt aktuell' => ['/s/ad-ea2612', 'mtm_campaign=advertisement&mtm_kwd=ea2612&mtm_medium=print'];
+        yield 'business card' => ['/s/bc-2612', 'mtm_campaign=business-card&mtm_kwd=2612&mtm_medium=print'];
+        yield 'flyer' => ['/s/fl-2612', 'mtm_campaign=flyer&mtm_kwd=2612&mtm_medium=print'];
     }
 
     #[DataProvider('countedAs')]
@@ -149,7 +149,7 @@ final class RoutingTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/impressum', '/datenschutz'] as $path) {
+        foreach (['/datenschutz', '/impressum'] as $path) {
             $client->request('GET', $path);
 
             self::assertSelectorExists('meta[name="robots"][content="noindex,follow"]');
@@ -171,7 +171,7 @@ final class RoutingTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/kontakt-per-email', '/kontakt-per-whats-app', '/bewerten'] as $path) {
+        foreach (['/bewerten', '/kontakt-per-email', '/kontakt-per-whats-app'] as $path) {
             $client->request('GET', $path);
 
             self::assertResponseRedirects(message: sprintf('%s redirects', $path));
@@ -190,12 +190,12 @@ final class RoutingTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/', '/impressum', '/datenschutz'] as $path) {
+        foreach (['/', '/datenschutz', '/impressum'] as $path) {
             $client->request('GET', $path);
-            $inhalt = (string) $client->getResponse()->getContent();
+            $body = (string) $client->getResponse()->getContent();
 
-            self::assertStringNotContainsString('mailto:', $inhalt, sprintf('%s carries no mailto:', $path));
-            self::assertStringNotContainsString('mail@krausgebaut.de', $inhalt, sprintf('%s carries no plain address', $path));
+            self::assertStringNotContainsString('mailto:', $body, sprintf('%s carries no mailto:', $path));
+            self::assertStringNotContainsString('mail@krausgebaut.de', $body, sprintf('%s carries no plain address', $path));
         }
     }
 
@@ -204,16 +204,16 @@ final class RoutingTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/impressum', '/datenschutz'] as $path) {
+        foreach (['/datenschutz', '/impressum'] as $path) {
             $client->request('GET', $path);
-            $inhalt = (string) $client->getResponse()->getContent();
+            $body = (string) $client->getResponse()->getContent();
 
             self::assertStringContainsString(
                 'mail+legal@<span style="display:none" aria-hidden="true">nospam.</span>krausgebaut.de',
-                $inhalt,
+                $body,
                 $path,
             );
-            self::assertStringNotContainsString('mail(at)', $inhalt, $path);
+            self::assertStringNotContainsString('mail(at)', $body, $path);
         }
     }
 
@@ -222,13 +222,13 @@ final class RoutingTest extends WebTestCase
         $client = static::createClient();
         $client->request('GET', '/sitemap.xml');
 
-        $inhalt = (string) $client->getResponse()->getContent();
+        $body = (string) $client->getResponse()->getContent();
 
         self::assertResponseHeaderSame('Content-Type', 'application/xml; charset=UTF-8');
-        self::assertNotFalse(simplexml_load_string($inhalt), 'The sitemap parses as XML');
-        self::assertStringContainsString('/referenzen/schrauberfuchs', $inhalt);
-        self::assertStringNotContainsString('/impressum', $inhalt);
-        self::assertStringNotContainsString('/s/', $inhalt);
+        self::assertNotFalse(simplexml_load_string($body), 'The sitemap parses as XML');
+        self::assertStringContainsString('/referenzen/schrauberfuchs', $body);
+        self::assertStringNotContainsString('/impressum', $body);
+        self::assertStringNotContainsString('/s/', $body);
     }
 
     public function testRobotsKeepsTheRedirectRoutesOutOfCrawlerCorpora(): void
@@ -236,10 +236,10 @@ final class RoutingTest extends WebTestCase
         $client = static::createClient();
         $client->request('GET', '/robots.txt');
 
-        $inhalt = (string) $client->getResponse()->getContent();
+        $body = (string) $client->getResponse()->getContent();
 
-        self::assertStringContainsString('Sitemap:', $inhalt);
-        self::assertStringContainsString('/kontakt-per-email', $inhalt);
-        self::assertStringNotContainsString('/s/', $inhalt);
+        self::assertStringContainsString('Sitemap:', $body);
+        self::assertStringContainsString('/kontakt-per-email', $body);
+        self::assertStringNotContainsString('/s/', $body);
     }
 }

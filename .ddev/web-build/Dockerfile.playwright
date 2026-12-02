@@ -1,0 +1,3 @@
+# `bin/check-widths` drives Chromium; its system libraries go into the image, so a
+# restart keeps them.
+RUN npx --yes playwright install-deps chromium

@@ -123,7 +123,7 @@
             <div class="max-w-2xl">
                 {{ include('partials/_eyebrow.html.twig', {text: 'Über mich'}) }}
                 <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Der Kraus hinter krausgebaut.</h2>
-                <p class="mt-6 text-lg leading-relaxed text-neutral-600">Mein Name ist Marcel Kraus. Seit rund 30 Jahren beschäftige ich mich mit IT, seit rund 20 Jahren mit dem Web und seit rund 10 Jahren mit Apps für iPhone &amp; Co.</p>
+                <p class="mt-6 text-lg leading-relaxed text-neutral-600">Mein Name ist Marcel Kraus.</p>
                 <p class="mt-6 text-lg leading-relaxed text-neutral-600">Zuletzt war ich hauptberuflich iOS-Entwickler in Bonn; nebenberuflich habe ich 25 Jahre lang Websites, Apps und IT-Lösungen für meine Kunden gebaut. Jetzt bin ich hauptberuflich ganz für Sie da – mit derselben Sorgfalt, mit der ich meine eigenen digitalen Produkte baue und betreibe.</p>
                 <p class="mt-6 text-lg leading-relaxed text-neutral-600"><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="#kontakt">Lassen Sie uns etwas zusammen bauen.</a> <span class="font-semibold text-neutral-900">Ich freue mich darauf.</span></p>
             </div>
@@ -166,16 +166,16 @@
 
         <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {% for reference in references %}
-                {% set href = reference.hatDetailseite ? path('app_case_study', {slug: reference.slug}) : (reference.url ?? null) %}
+                {% set href = reference.hasCaseStudy ? path('app_case_study', {slug: reference.slug}) : (reference.url ?? null) %}
                 <article class="flex flex-col rounded-xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-lg hover:shadow-neutral-200/60">
-                    <span class="font-mono text-[0.625rem] uppercase tracking-[0.15em] text-accent-on-light">{{ reference.kategorie }}</span>
+                    <span class="font-mono text-[0.625rem] uppercase tracking-[0.15em] text-accent-on-light">{{ reference.category }}</span>
                     <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
                         <h3 class="font-display text-xl font-bold text-neutral-900">{{ reference.title }}</h3>
                         {% if reference.tag is defined %}
                             {{ include('partials/_badge.html.twig', {text: reference.tag}) }}
                         {% endif %}
                     </div>
-                    <p class="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.15em] text-neutral-500">{{ reference.kunde }}</p>
+                    <p class="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.15em] text-neutral-500">{{ reference.client }}</p>
                     <p class="mt-4 flex-1 text-sm leading-relaxed text-neutral-600">{{ reference.summary }}</p>
                     {% if reference.stack is defined and reference.stack %}
                         <ul class="mt-5 flex flex-wrap gap-2">
@@ -185,9 +185,9 @@
                         </ul>
                     {% endif %}
                     {% if href %}
-                        <a href="{{ href }}"{% if not reference.hatDetailseite %} target="_blank" rel="noopener"{% endif %} class="group mt-6 inline-flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.15em] text-accent-on-light hover:text-accent-on-light-hover">
-                            {{ reference.hatDetailseite ? 'Zur Case Study' : 'Zur Website' }}
-                            <span class="transition-transform group-hover:translate-x-1">{{ icons.icon(reference.hatDetailseite ? 'arrow' : 'external', 'h-3.5 w-3.5') }}</span>
+                        <a href="{{ href }}"{% if not reference.hasCaseStudy %} target="_blank" rel="noopener"{% endif %} class="group mt-6 inline-flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.15em] text-accent-on-light hover:text-accent-on-light-hover">
+                            {{ reference.hasCaseStudy ? 'Zur Case Study' : 'Zur Website' }}
+                            <span class="transition-transform group-hover:translate-x-1">{{ icons.icon(reference.hasCaseStudy ? 'arrow' : 'external', 'h-3.5 w-3.5') }}</span>
                         </a>
                     {% else %}
                         {# The slot keeps its place so the cards stay aligned. #}
@@ -214,8 +214,8 @@
             <ol class="mt-14 grid gap-10 md:grid-cols-3">
                 {% set steps = [
                     {no: '01', title: 'Sie haben die Idee.', text: 'Ob ein fertiges Konzept, eine grobe Vorstellung oder nur ein Problem, das gelöst werden soll.', note: 'Sie schildern – ich höre zu.'},
-                    {no: '02', title: 'Ich bin dran.', text: 'Ob Website, App oder Ihre IT vor Ort. Mit einem transparenten Angebot vorab und regelmäßigen Updates.', note: 'Ein Ansprechpartner – kein Team im Nebel.'},
-                    {no: '03', title: 'Es läuft.', text: 'Eine saubere Übergabe mit Dokumentation, auf Wunsch bleibe ich mit einem Servicevertrag für Betrieb & Wartung an Bord.', note: 'Gebaut, übergeben – und betreut.'},
+                    {no: '02', title: 'Ich bin dran.', text: 'Ob Website, App oder Ihre IT vor Ort. Mit einem transparenten Angebot vorab und regelmäßigen Updates.', note: 'Sie wissen immer, wo wir stehen.'},
+                    {no: '03', title: 'Es läuft.', text: 'Ich übergebe Ihnen ein fertiges Ergebnis – und bleibe auf Wunsch auch danach an Bord.', note: 'Gebaut, übergeben – und betreut.'},
                 ] %}
                 {% for step in steps %}
                     <li class="border-t-2 border-white/25 pt-5">
@@ -239,10 +239,10 @@
                 <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {% for testimonial in testimonials %}
                         <figure class="flex flex-col rounded-xl border border-neutral-200 bg-white p-8">
-                            <blockquote class="flex-1 text-base leading-relaxed text-neutral-700">„{{ testimonial.zitat }}“</blockquote>
+                            <blockquote class="flex-1 text-base leading-relaxed text-neutral-700">„{{ testimonial.quote }}“</blockquote>
                             <figcaption class="mt-6 border-t border-neutral-200 pt-4">
                                 <p class="font-display text-sm font-bold text-neutral-900">{{ testimonial.name }}</p>
-                                <p class="mt-0.5 font-mono text-[0.625rem] uppercase tracking-[0.15em] text-neutral-500">{{ testimonial.rolle }}{% if testimonial.firma is defined and testimonial.firma %} · {{ testimonial.firma }}{% endif %}</p>
+                                <p class="mt-0.5 font-mono text-[0.625rem] uppercase tracking-[0.15em] text-neutral-500">{{ testimonial.role }}{% if testimonial.company is defined and testimonial.company %} · {{ testimonial.company }}{% endif %}</p>
                             </figcaption>
                         </figure>
                     {% endfor %}
@@ -264,19 +264,19 @@
                     <dl class="divide-y divide-neutral-200 border-y border-neutral-200">
                         <div class="flex items-start gap-4 py-5">
                             <span class="mt-0.5 text-accent-on-light">{{ icons.icon('pin', 'h-5 w-5') }}</span>
-                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-500">Vor-Ort-Service</dt><dd class="mt-1.5 text-sm text-neutral-800">Im gesamten Rhein-Erft-Kreis oder nach Vereinbarung</dd></div>
+                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">Vor-Ort-Service</dt><dd class="mt-1.5 text-sm text-neutral-800">Im gesamten Rhein-Erft-Kreis oder nach Vereinbarung</dd></div>
                         </div>
                         <div class="flex items-start gap-4 py-5">
                             <span class="mt-0.5 text-accent-on-light">{{ icons.icon('info', 'h-5 w-5') }}</span>
-                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-500">Reaktionszeit</dt><dd class="mt-1.5 text-sm text-neutral-800">In der Regel innerhalb eines Werktags</dd></div>
+                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">Reaktionszeit</dt><dd class="mt-1.5 text-sm text-neutral-800">In der Regel innerhalb eines Werktags</dd></div>
                         </div>
                         <div class="flex items-start gap-4 py-5">
                             <span class="mt-0.5 text-accent-on-light">{{ icons.icon('device', 'h-5 w-5') }}</span>
-                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-500">Mobil</dt><dd class="mt-1.5 text-sm"><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="tel:{{ phone_number|replace({' ': ''}) }}">{{ phone_number }}</a><br><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="{{ path('app_contact_whats_app') }}">Kontakt per WhatsApp</a></dd></div>
+                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">Mobil</dt><dd class="mt-1.5 text-sm"><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="tel:{{ phone_number|replace({' ': ''}) }}">{{ phone_number }}</a><br><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="{{ path('app_contact_whats_app') }}">Kontakt per WhatsApp</a></dd></div>
                         </div>
                         <div class="flex items-start gap-4 py-5">
                             <span class="mt-0.5 text-accent-on-light">{{ icons.icon('mail', 'h-5 w-5') }}</span>
-                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-500">E-Mail</dt><dd class="mt-1.5 text-sm"><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="{{ path('app_contact_email') }}">Schreiben Sie mir eine E-Mail</a></dd></div>
+                            <div><dt class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">E-Mail</dt><dd class="mt-1.5 text-sm"><a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="{{ path('app_contact_email') }}">Schreiben Sie mir eine E-Mail</a></dd></div>
                         </div>
                     </dl>
 
@@ -284,7 +284,7 @@
                         <span class="shrink-0 text-accent-on-light">{{ icons.icon('wifi', 'h-8 w-8') }}</span>
                         <div>
                             <p class="font-mono text-[0.625rem] uppercase tracking-[0.15em] text-accent-on-light">IT vor Ort</p>
-                            <p class="mt-1.5 text-sm leading-relaxed text-neutral-700">Ob FRITZ!Box, Software oder IT-Nothilfe – ich helfe auch persönlich in der Nachbarschaft.</p>
+                            <p class="mt-1.5 text-sm leading-relaxed text-neutral-700">Auch wenn es mal brennt: Bei einem IT-Notfall komme ich persönlich vorbei.</p>
                         </div>
                     </div>
                 </div>
@@ -312,7 +312,7 @@
             <div class="max-w-2xl">
                 {{ include('partials/_eyebrow.html.twig', {text: 'krausgedruckt', tone: 'krausgedruckt'}) }}
                 <h2 class="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Sie möchten Ihre Idee in der Hand halten? 3D-Druck mache ich auch.</h2>
-                <p class="mt-5 text-lg leading-relaxed text-neutral-400">Neben Bits und Bytes mache ich auch mit <strong>krausgedruckt</strong> Ihre Ideen greifbar. Ich fertige individuelle Teile mit dem 3D-Drucker – ob Prototypen, Werkzeuge, Dekoartikel oder etwas völlig anderes.</p>
+                <p class="mt-5 text-lg leading-relaxed text-neutral-400">Neben Bits und Bytes fertige ich mit <strong>krausgedruckt</strong> individuelle Teile mit dem 3D-Drucker – ob Prototypen, Werkzeuge, Dekoartikel oder etwas völlig anderes.</p>
             </div>
             <a href="https://www.krausgedruckt.de" class="group inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand-krausgedruckt px-6 py-3.5 font-mono text-sm font-semibold uppercase tracking-[0.15em] text-neutral-900 transition-colors hover:bg-brand-krausgedruckt-hover">
                 krausgedruckt besuchen

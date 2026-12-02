@@ -1,4 +1,6 @@
-/* source(none): only the templates may produce utilities. */
+/* source(none): only the templates may produce utilities. Tailwind reads them as
+   text, so a class assembled in Twig (`bg-{{ tone }}`) never reaches the build;
+   every class is written out in full. */
 @import "tailwindcss" source(none);
 @plugin "@tailwindcss/typography";
 @source "../../templates/**/*.html.twig";
@@ -28,23 +30,6 @@
 }
 
 @theme {
-    --font-sans: "Aller", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Aller", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-
-    /* Petrol is dark: 7.22:1 as type on light, 2.74:1 on dark, where the on-dark
-       step takes over. The filled hover darkens under its white label. */
-    --color-accent: var(--color-cyan-800);
-    --color-accent-on-light: var(--color-cyan-800);
-    --color-accent-on-dark: var(--color-cyan-600);
-    --color-accent-hover: var(--color-cyan-900);
-    --color-accent-on-light-hover: var(--color-cyan-900);
-
-    /* Purple measures 2.54:1 on the footer, so its marker takes the brighter step. */
-    --color-brand-marcelkraus-on-dark: var(--color-purple-400);
-    --color-brand-krausgedruckt: var(--color-orange-600);
-    --color-brand-krausgedruckt-hover: var(--color-orange-700);
-
     --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
     @keyframes rise {
@@ -57,13 +42,30 @@
             transform: translateY(0);
         }
     }
-    /* error 4.77:1 on white, error-on-surface 5.87:1 on the panel, error-border
-       3.48:1 on the panel. */
-    --color-error: var(--color-red-600);
-    --color-error-surface: var(--color-red-50);
-    --color-error-on-surface: var(--color-red-700);
-    --color-error-border: var(--color-red-500);
 
+    /* Petrol is dark: 7.22:1 as type on light, 2.74:1 on dark, where the on-dark
+       step takes over. The filled hover darkens under its white label. */
+    --color-accent: var(--color-cyan-800);
+    --color-accent-hover: var(--color-cyan-900);
+    --color-accent-on-dark: var(--color-cyan-600);
+    --color-accent-on-light: var(--color-cyan-800);
+    --color-accent-on-light-hover: var(--color-cyan-900);
+
+    --color-brand-krausgedruckt: var(--color-orange-600);
+    --color-brand-krausgedruckt-hover: var(--color-orange-700);
+    /* Purple measures 2.54:1 on the footer, so its marker takes the brighter step. */
+    --color-brand-marcelkraus-on-dark: var(--color-purple-400);
+
+    /* Each error step clears AA on the ground it is used on: error 4.77:1 on white,
+       error-on-surface 5.87:1 on the panel, error-border 3.48:1 on the panel. */
+    --color-error: var(--color-red-600);
+    --color-error-border: var(--color-red-500);
+    --color-error-on-surface: var(--color-red-700);
+    --color-error-surface: var(--color-red-50);
+
+    --font-display: "Aller", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --font-sans: "Aller", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {

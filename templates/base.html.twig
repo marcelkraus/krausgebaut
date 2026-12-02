@@ -112,9 +112,6 @@
 
                 <div>
                     <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">Kontakt &amp; Kanäle</h2>
-                    <address class="mt-4 text-sm not-italic leading-relaxed">
-                        <p>Unterstützung vor Ort im gesamten Rhein-Erft-Kreis oder nach Vereinbarung.</p>
-                    </address>
                     <ul class="mt-4 space-y-1 text-sm">
                         <li><a href="{{ path('app_contact_email') }}" class="inline-flex items-center gap-2.5 py-2.5 transition-colors hover:text-white"><span class="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent-on-dark" aria-hidden="true"></span>E-Mail</a></li>
                         <li><a href="{{ path('app_homepage') }}#kontakt" class="inline-flex items-center gap-2.5 py-2.5 transition-colors hover:text-white"><span class="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent-on-dark" aria-hidden="true"></span>Kontaktformular</a></li>
@@ -168,7 +165,6 @@
                     link.addEventListener('click', () => setOpen(false));
                 });
 
-                // A tap next to the open menu closes it.
                 document.addEventListener('click', (event) => {
                     if (menu.classList.contains('hidden')) {
                         return;

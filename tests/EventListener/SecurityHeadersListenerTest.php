@@ -13,12 +13,12 @@ final class SecurityHeadersListenerTest extends WebTestCase
      */
     public static function publicPaths(): iterable
     {
+        yield 'case study' => ['/referenzen/schrauberfuchs'];
         yield 'homepage' => ['/'];
         yield 'imprint' => ['/impressum'];
         yield 'privacy' => ['/datenschutz'];
         yield 'robots' => ['/robots.txt'];
         yield 'sitemap' => ['/sitemap.xml'];
-        yield 'case study' => ['/referenzen/schrauberfuchs'];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('publicPaths')]
@@ -28,8 +28,8 @@ final class SecurityHeadersListenerTest extends WebTestCase
         $client->request('GET', $path);
 
         self::assertResponseIsSuccessful();
-        self::assertResponseHeaderSame('X-Content-Type-Options', 'nosniff');
         self::assertResponseHeaderSame('Referrer-Policy', 'strict-origin-when-cross-origin');
+        self::assertResponseHeaderSame('X-Content-Type-Options', 'nosniff');
         self::assertResponseHeaderSame('X-Frame-Options', 'DENY');
     }
 

@@ -13,18 +13,18 @@
 
         <header class="mt-8">
             <p class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-accent-on-light">
-                <span class="inline-block h-2 w-2 shrink-0 rounded-[2px] bg-accent"></span>{{ reference.kategorie }}
-                <span class="text-neutral-600">· {{ reference.kunde }}</span>
+                <span class="inline-block h-2 w-2 shrink-0 rounded-[2px] bg-accent"></span>{{ reference.category }}
+                <span class="text-neutral-600">· {{ reference.client }}</span>
             </p>
             <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">{{ reference.title }}</h1>
             <p class="mt-5 text-lg leading-relaxed text-neutral-600">{{ reference.summary }}</p>
         </header>
 
         <dl class="mt-10 grid gap-6 sm:grid-cols-2">
-            {% if reference.rolle is defined and reference.rolle %}
+            {% if reference.role is defined and reference.role %}
                 <div class="rounded-xl border border-neutral-200 bg-white p-6">
                     <dt class="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-500">Meine Rolle</dt>
-                    <dd class="mt-2 text-sm leading-relaxed text-neutral-800">{{ reference.rolle }}</dd>
+                    <dd class="mt-2 text-sm leading-relaxed text-neutral-800">{{ reference.role }}</dd>
                 </div>
             {% endif %}
             {% if reference.stack is defined and reference.stack %}
@@ -48,9 +48,9 @@
 
         <div class="mt-16 space-y-12">
             {% set chapters = [
-                {label: 'Ausgangslage', body: reference.ausgangslage ?? null},
-                {label: 'Lösung', body: reference.loesung ?? null},
-                {label: 'Ergebnis', body: reference.ergebnis ?? null},
+                {label: 'Ausgangslage', body: reference.situation ?? null},
+                {label: 'Lösung', body: reference.solution ?? null},
+                {label: 'Ergebnis', body: reference.outcome ?? null},
             ] %}
             {% for chapter in chapters %}
                 {% if chapter.body %}

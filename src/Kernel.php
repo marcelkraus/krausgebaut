@@ -10,10 +10,10 @@ class Kernel extends BaseKernel
     use MicroKernelTrait;
 
     /**
-     * @return list<string> An array of allowed values for APP_ENV
+     * @return list<string>
      */
     private function getAllowedEnvs(): array
     {
-        return ['prod', 'dev', 'test'];
+        return ['dev', 'prod', 'test'];
     }
 }

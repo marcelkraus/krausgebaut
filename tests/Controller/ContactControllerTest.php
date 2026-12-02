@@ -33,9 +33,9 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich möchte eine neue Website entwickeln lassen.',
+            'name' => 'Max Mustermann',
         ]);
 
         $client->request('POST', '/kontakt', $payload);
@@ -47,9 +47,9 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => '',
             'email' => 'not-an-email',
             'message' => 'x',
+            'name' => '',
         ]);
 
         $client->request('POST', '/kontakt', $payload);
@@ -62,9 +62,9 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich möchte eine neue Website entwickeln lassen.',
+            'name' => 'Max Mustermann',
         ], age: 8000);
 
         $client->request('POST', '/kontakt', $payload);
@@ -77,9 +77,9 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
             'website' => 'https://example.com',
         ]);
 
@@ -94,9 +94,9 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
         ], age: 0);
 
         $client->request('POST', '/kontakt', $payload);
@@ -109,11 +109,11 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
         ]);
-        $payload['ts_sig'] = 'gefälscht';
+        $payload['ts_sig'] = 'forged';
 
         $client->request('POST', '/kontakt', $payload);
 
@@ -125,28 +125,28 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
         ]);
 
         $client->request('POST', '/kontakt', $payload);
 
         self::assertEmailCount(1);
-        $nachricht = self::getMailerMessage();
-        self::assertNotNull($nachricht);
-        self::assertStringContainsString('Nachricht von Max Mustermann', (string) $nachricht->getSubject());
+        $email = self::getMailerMessage();
+        self::assertNotNull($email);
+        self::assertStringContainsString('Nachricht von Max Mustermann', (string) $email->getSubject());
         // Replying must reach the sender, not the site's own address.
-        self::assertSame('max@example.com', $nachricht->getReplyTo()[0]->getAddress());
+        self::assertSame('max@example.com', $email->getReplyTo()[0]->getAddress());
     }
 
     public function testSuccessShowsTheConfirmationInsteadOfTheForm(): void
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
         ]);
 
         $client->request('POST', '/kontakt', $payload);
@@ -159,11 +159,11 @@ final class ContactControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
         ]);
-        $payload['_token'] = 'gefälscht';
+        $payload['_token'] = 'forged';
 
         $client->request('POST', '/kontakt', $payload);
 
@@ -180,14 +180,14 @@ final class ContactControllerTest extends WebTestCase
         static::getContainer()->set(MailerInterface::class, new class implements MailerInterface {
             public function send(RawMessage $message, ?Envelope $envelope = null): void
             {
-                throw new TransportException('Der Test erzwingt einen Transportfehler.');
+                throw new TransportException('The test forces a transport failure.');
             }
         });
 
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
         ]);
 
         $client->request('POST', '/kontakt', $payload);
@@ -212,21 +212,20 @@ final class ContactControllerTest extends WebTestCase
 
                     public function reserve(int $tokens = 1, ?float $maxTime = null): Reservation
                     {
-                        throw new \LogicException('Nicht Teil dieses Tests.');
+                        throw new \LogicException('Not part of this test.');
                     }
 
                     public function reset(): void
                     {
-                        // Intentionally left blank.
                     }
                 };
             }
         });
 
         $payload = $this->payload($client, [
-            'name' => 'Max Mustermann',
             'email' => 'max@example.com',
             'message' => 'Ich hätte gern ein Angebot für eine neue Website.',
+            'name' => 'Max Mustermann',
         ]);
 
         $client->request('POST', '/kontakt', $payload);

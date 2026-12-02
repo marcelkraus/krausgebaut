@@ -7,31 +7,31 @@
         "tag": "Fokus"
     },
     {
-        "key": "beratung",
+        "key": "consulting",
         "title": "Beratung & Konzeption",
         "text": "Ob Konzeption, Code-Review oder Erstellung von Dokumentationen – eine ehrliche Meinung von jemandem, der selbst Dinge baut.",
         "icon": "bulb"
     },
     {
-        "key": "betrieb",
+        "key": "operations",
         "title": "Betrieb & Wartung",
         "text": "Hosting, Deployment und Pflege bestehender Anwendungen – damit morgen weiter läuft, was heute läuft.",
         "icon": "server"
     },
     {
-        "key": "vor-ort",
+        "key": "on-site",
         "title": "IT-Support",
         "text": "IT-Unterstützung vor Ort: Lösungen im Business-Umfeld oder das FRITZ!Box-Setup für Privat – oder alles dazwischen.",
         "icon": "wifi"
     },
     {
-        "key": "schulung",
+        "key": "training",
         "title": "Schulungen & Workshops",
         "text": "Wissen weitergeben statt nur anwenden. Zugeschnittene Workshops rund um Softwareentwicklung, Tooling (z. B. Git) und sauberes Arbeiten.",
         "icon": "cap"
     },
     {
-        "key": "webentwicklung",
+        "key": "web-development",
         "title": "Web-Entwicklung",
         "text": "Individuelle, genau auf die Bedürfnisse zugeschnittene Websites, mit Symfony und PHP – auf Wunsch inkl. Betreuung über den Launch hinaus.",
         "icon": "code",

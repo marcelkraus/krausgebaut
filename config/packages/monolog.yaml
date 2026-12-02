@@ -1,6 +1,6 @@
 monolog:
     channels:
-        - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
+        - deprecation
 
 when@dev:
     monolog:
@@ -13,7 +13,7 @@ when@dev:
             console:
                 type: console
                 process_psr_3_messages: false
-                channels: ["!event", "!console"]
+                channels: ["!console", "!event"]
 
 when@test:
     monolog:

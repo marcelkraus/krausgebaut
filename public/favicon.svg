@@ -1,3 +1,5 @@
+<!-- width and height stay: without an intrinsic size the browser leaves a pale rim
+     around the tile. The tile is the master petrol, exactly what cyan-800 resolves to. -->
 <svg width="886" height="886" viewBox="0 0 886 886" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="krausgebaut">
     <rect width="886" height="886" fill="#005F78"/>
     <g transform="matrix(3.45296,0,0,3.21796,312.326,250.114)">

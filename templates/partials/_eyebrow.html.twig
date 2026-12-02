@@ -1,5 +1,4 @@
-{# Params: text, tone ('light', 'dark'—petrol misses AA on dark—or
-   'krausgedruckt'), heading (where the eyebrow is the section's only title). #}
+{# The dark tone takes the brighter step, since petrol misses AA on a dark ground. #}
 {% set tone = tone|default('light') %}
 {% set element = heading|default(null) %}
 {% if tone == 'krausgedruckt' %}

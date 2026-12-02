@@ -2,8 +2,8 @@
     {
         "slug": "3d-druck-kostenrechner",
         "title": "3D-Druck-Kostenrechner",
-        "kunde": "Eigenes Projekt",
-        "kategorie": "App",
+        "client": "Eigenes Projekt",
+        "category": "App",
         "summary": "Native App für iOS und macOS zur Berechnung der „wirklichen“ Kosten für 3D-Drucke – inklusive Material-, Arbeits- & Betriebskosten.",
         "stack": [
             "iCloud",
@@ -11,84 +11,84 @@
             "SwiftUI"
         ],
         "url": "https://apps.apple.com/de/app/3d-druck-kostenrechner/id6502561182",
-        "hatDetailseite": false
+        "hasCaseStudy": false
     },
     {
         "slug": "ingenieurbuero-windeck",
         "title": "Ingenieurbüro Windeck",
-        "kunde": "Kundenprojekt",
-        "kategorie": "Website",
+        "client": "Kundenprojekt",
+        "category": "Website",
         "summary": "Website für das Ingenieurbüro Windeck. Dipl.-Ing. (FH) Michael Windeck und sein Team kümmern sich in Meckenheim um Gutachten, Hauptuntersuchungen & mehr.",
         "stack": [
             "PHP",
             "Symfony"
         ],
         "url": "https://www.pruefstelle-meckenheim.de",
-        "hatDetailseite": false
+        "hasCaseStudy": false
     },
     {
         "slug": "krausgedruckt",
         "title": "krausgedruckt",
-        "kunde": "Eigenes Projekt",
-        "kategorie": "Website",
-        "summary": "Website für den anderen Zweig meines Gewerbes, das Angebot der 3D-Druck-Dienstleistungen. Gerne mache ich auch Ihre Idee greifbar.",
+        "client": "Eigenes Projekt",
+        "category": "Website",
+        "summary": "Website für meinen zweiten Geschäftsbereich, die 3D-Druck-Dienstleistungen.",
         "stack": [
             "PHP",
             "Symfony"
         ],
         "url": "https://www.krausgedruckt.de",
-        "hatDetailseite": false
+        "hasCaseStudy": false
     },
     {
         "slug": "baum-hien",
         "title": "Möbelwerk Baum & Hien",
-        "kunde": "Kundenprojekt",
-        "kategorie": "Interne Website",
+        "client": "Kundenprojekt",
+        "category": "Interne Website",
         "summary": "Interne Auftragsverwaltung für das Möbelwerk Baum & Hien aus Hennweiler. Die App begleitet jeden Auftrag, von der Terminierung bis zur Auslieferung.",
         "stack": [
             "PHP",
             "Symfony"
         ],
-        "hatDetailseite": false
+        "hasCaseStudy": false
     },
     {
         "slug": "richard-hecker",
         "title": "Richard Hecker",
-        "kunde": "Kundenprojekt",
-        "kategorie": "Website",
+        "client": "Kundenprojekt",
+        "category": "Website",
         "summary": "Website für den Kfz-Meisterbetrieb von Richard Hecker. Richard kümmert sich mit einem engagierten Team in Nörvenich bei Köln auch um Ihr Fahrzeug.",
         "stack": [
             "PHP",
             "Symfony"
         ],
         "url": "https://www.richardhecker.de",
-        "hatDetailseite": false
+        "hasCaseStudy": false
     },
     {
         "slug": "schrauberfuchs",
         "title": "Schrauberfuchs",
-        "kunde": "Eigenes Projekt",
-        "kategorie": "Website",
+        "client": "Eigenes Projekt",
+        "category": "Website",
         "summary": "Planung & Dokumentation der Arbeit an Fahrzeugen: Aufgaben, Arbeitszeit, Teile, Kosten, Fahrzeugdaten, Wert & Versicherung – alles an einem Ort.",
         "stack": [
             "PHP",
             "Symfony"
         ],
         "url": "https://schrauberfuchs.app",
-        "hatDetailseite": true,
-        "rolle": "Gründer, Produktmanager & Entwickler – alles aus einer Hand. Halte Ordnung im Bau!",
-        "ausgangslage": "Wer an einem oder mehreren Fahrzeugen schraubt, verliert schnell den Überblick: Welches Teil liegt wo, was wurde investiert, was verbaut, was ist noch zu tun? Vorhandene Werkzeuge sind entweder teure und überladene Werkstatt-Software für Betriebe oder lose Zettel und Tabellen.",
-        "loesung": "Schrauberfuchs bündelt alles rund um die eigene Hobbywerkstatt an einer Stelle – Fahrzeuge als Projekte mit einem Board für ihre Aufgaben, dazu Teile, Kosten und Lagerorte. Die digitale Fahrzeugmappe hält Datenblätter, die Chronik und Angaben zu Wert & Versicherung fest. Eine schlanke, schnelle Web-Anwendung, die sich an Privatpersonen und Hobbyschrauber richtet.",
-        "ergebnis": "Seit Mai 2026 ist Schrauberfuchs online und wird regelmäßig erweitert. Im Oktober 2026 kam Schrauberfuchs PLUS dazu, das den Funktionsumfang durch kostenpflichtige Funktionen ergänzt."
+        "hasCaseStudy": true,
+        "role": "Gründer, Produktmanager & Entwickler – alles aus einer Hand.",
+        "situation": "Wer an einem oder mehreren Fahrzeugen schraubt, verliert schnell den Überblick: Welches Teil liegt wo, was wurde investiert, was verbaut, was ist noch zu tun? Vorhandene Werkzeuge sind entweder teure und überladene Werkstatt-Software für Betriebe oder lose Zettel und Tabellen.",
+        "solution": "Schrauberfuchs bündelt alles rund um die eigene Hobbywerkstatt an einer Stelle – Fahrzeuge als Projekte mit einem Board für ihre Aufgaben, dazu Teile, Kosten und Lagerorte. Die digitale Fahrzeugmappe hält Datenblätter, die Chronik und Angaben zu Wert & Versicherung fest. Eine schlanke, schnelle Web-Anwendung, die sich an Privatpersonen und Hobbyschrauber richtet.",
+        "outcome": "Seit Mai 2026 ist Schrauberfuchs online und wird regelmäßig erweitert. Im Oktober 2026 kam Schrauberfuchs PLUS dazu, das den Funktionsumfang durch kostenpflichtige Funktionen ergänzt."
     },
     {
         "slug": "stuppin-robotics",
         "title": "Stuppin Robotics",
-        "kunde": "Kundenprojekt",
-        "kategorie": "Website",
+        "client": "Kundenprojekt",
+        "category": "Website",
         "summary": "Website für die Stuppin Robotics GmbH. Benjamin Stuppin kümmert sich um die Inbetriebnahme und Programmierung von Industrie-Robotern.",
         "url": "https://www.stuppin-robotics.de",
-        "hatDetailseite": false,
+        "hasCaseStudy": false,
         "stack": [
             "HTML"
         ]

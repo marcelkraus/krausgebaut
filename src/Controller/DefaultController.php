@@ -21,8 +21,6 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 final class DefaultController extends AbstractController
 {
     /**
-     * Prefix => campaign.
-     *
      * @var array<string, string>
      */
     public const PRINT_CAMPAIGNS = [
@@ -32,8 +30,6 @@ final class DefaultController extends AbstractController
     ];
 
     /**
-     * Prefix => codes in print.
-     *
      * @var array<string, list<string>>
      */
     public const PRINT_EDITIONS = [
@@ -69,14 +65,14 @@ final class DefaultController extends AbstractController
     {
         $reference = null;
         foreach ($this->loadContent('references') as $entry) {
-            if (($entry['slug'] ?? null) === $slug && ($entry['hatDetailseite'] ?? false)) {
+            if (($entry['slug'] ?? null) === $slug && ($entry['hasCaseStudy'] ?? false)) {
                 $reference = $entry;
                 break;
             }
         }
 
         if (null === $reference) {
-            throw $this->createNotFoundException(sprintf('Reference "%s" not found.', $slug));
+            throw $this->createNotFoundException(sprintf('Reference “%s” not found.', $slug));
         }
 
         return $this->render('content/case-study.html.twig', ['reference' => $reference]);
@@ -122,7 +118,6 @@ final class DefaultController extends AbstractController
         }
 
         // Per IP, so a scraped token cannot be replayed into a flood.
-
         if (false === $this->contactFormLimiter->create($request->getClientIp() ?? 'anonymous')->consume(1)->isAccepted()) {
             return $this->renderContactErrors($request, [
                 'form' => 'Es sind zu viele Nachrichten eingegangen. Bitte versuchen Sie es später noch einmal.',
@@ -181,7 +176,7 @@ final class DefaultController extends AbstractController
         $query = $this->countedAs($slug);
 
         if (null === $query) {
-            throw $this->createNotFoundException(sprintf('Short link "%s" not found.', $slug));
+            throw $this->createNotFoundException(sprintf('Short link “%s” not found.', $slug));
         }
 
         return $this->redirectToRoute('app_homepage', $query);
@@ -229,7 +224,7 @@ final class DefaultController extends AbstractController
         ];
 
         foreach ($this->loadContent('references') as $entry) {
-            if ($entry['hatDetailseite'] ?? false) {
+            if ($entry['hasCaseStudy'] ?? false) {
                 $locations[] = [
                     $this->generateUrl('app_case_study', ['slug' => $entry['slug']], UrlGeneratorInterface::ABSOLUTE_URL),
                     '0.7',
@@ -258,14 +253,14 @@ final class DefaultController extends AbstractController
         $timestamp = (string) time();
 
         $response = $this->render('content/homepage.html.twig', array_merge([
-            'services' => $this->loadContent('services'),
-            'references' => $this->loadContent('references'),
-            'testimonials' => $this->loadContent('testimonials'),
+            'contact_errors' => [],
+            'contact_focus' => null,
+            'contact_old' => [],
             'contact_timestamp' => $timestamp,
             'contact_timestamp_signature' => $this->signTimestamp($timestamp),
-            'contact_errors' => [],
-            'contact_old' => [],
-            'contact_focus' => null,
+            'references' => $this->loadContent('references'),
+            'services' => $this->loadContent('services'),
+            'testimonials' => $this->loadContent('testimonials'),
         ], $formState));
         $response->setStatusCode($status);
 
@@ -287,8 +282,8 @@ final class DefaultController extends AbstractController
 
         $formState = [
             'contact_errors' => $errors,
-            'contact_old' => $request->request->all(),
             'contact_focus' => $focus,
+            'contact_old' => $request->request->all(),
         ];
 
         // A fresh timestamp would make a quick fix-and-resend look too fast.
@@ -306,8 +301,6 @@ final class DefaultController extends AbstractController
     }
 
     /**
-     * A missing or malformed file reads as an empty list.
-     *
      * @return array<int, array<string, mixed>>
      */
     private function loadContent(string $name): array
@@ -366,6 +359,6 @@ final class DefaultController extends AbstractController
             return null;
         }
 
-        return ['mtm_campaign' => self::PRINT_CAMPAIGNS[$prefix], 'mtm_medium' => 'print', 'mtm_kwd' => $code];
+        return ['mtm_campaign' => self::PRINT_CAMPAIGNS[$prefix], 'mtm_kwd' => $code, 'mtm_medium' => 'print'];
     }
 }

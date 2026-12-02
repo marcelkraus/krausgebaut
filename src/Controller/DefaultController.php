@@ -75,7 +75,7 @@ final class DefaultController extends AbstractController
             }
         }
 
-        if ($reference === null) {
+        if (null === $reference) {
             throw $this->createNotFoundException(sprintf('Reference "%s" not found.', $slug));
         }
 
@@ -89,7 +89,7 @@ final class DefaultController extends AbstractController
 
         // A clear bot signal gets a fake success, so the bot learns nothing.
         $honeypot = trim((string) $request->request->get('website', ''));
-        if ($honeypot !== '' || $timestampState === 'invalid' || $timestampState === 'too_fast') {
+        if ('' !== $honeypot || 'invalid' === $timestampState || 'too_fast' === $timestampState) {
             $this->addFlash('contact_success', true);
 
             return $this->redirect($this->generateUrl('app_homepage', ['_fragment' => 'kontakt']));
@@ -108,22 +108,22 @@ final class DefaultController extends AbstractController
             $errors[$violation->getPropertyPath()] ??= $violation->getMessage();
         }
 
-        if ($this->isCsrfTokenValid('contact', (string) $request->request->get('_token')) === false) {
+        if (false === $this->isCsrfTokenValid('contact', (string) $request->request->get('_token'))) {
             $errors['form'] = 'Ihre Sitzung ist abgelaufen. Bitte senden Sie das Formular erneut ab.';
         }
 
         // A stale signature is a real visitor whose form sat open too long.
-        if ($timestampState === 'expired') {
+        if ('expired' === $timestampState) {
             $errors['form'] = 'Das Formular war zu lange geöffnet. Bitte senden Sie das Formular erneut ab.';
         }
 
-        if ($errors !== []) {
+        if ([] !== $errors) {
             return $this->renderContactErrors($request, $errors);
         }
 
         // Per IP, so a scraped token cannot be replayed into a flood.
 
-        if ($this->contactFormLimiter->create($request->getClientIp() ?? 'anonymous')->consume(1)->isAccepted() === false) {
+        if (false === $this->contactFormLimiter->create($request->getClientIp() ?? 'anonymous')->consume(1)->isAccepted()) {
             return $this->renderContactErrors($request, [
                 'form' => 'Es sind zu viele Nachrichten eingegangen. Bitte versuchen Sie es später noch einmal.',
             ]);
@@ -159,7 +159,7 @@ final class DefaultController extends AbstractController
     #[Route('/kontakt-per-email', name: 'app_contact_email', methods: ['GET'])]
     public function contactByEmail(): Response
     {
-        return $this->redirect('mailto:' . $this->getParameter('app.contact_email_address'));
+        return $this->redirect('mailto:'.$this->getParameter('app.contact_email_address'));
     }
 
     #[Route('/kontakt-per-whats-app', name: 'app_contact_whats_app', methods: ['GET'])]
@@ -180,7 +180,7 @@ final class DefaultController extends AbstractController
     {
         $query = $this->countedAs($slug);
 
-        if ($query === null) {
+        if (null === $query) {
             throw $this->createNotFoundException(sprintf('Short link "%s" not found.', $slug));
         }
 
@@ -215,7 +215,7 @@ final class DefaultController extends AbstractController
         }
 
         return new Response(
-            $rules . "\nSitemap: {$sitemap}\n",
+            $rules."\nSitemap: {$sitemap}\n",
             Response::HTTP_OK,
             ['Content-Type' => 'text/plain; charset=UTF-8'],
         );
@@ -243,9 +243,9 @@ final class DefaultController extends AbstractController
         }
 
         $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-            . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-            . $urls
-            . "</urlset>\n";
+            ."<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+            .$urls
+            ."</urlset>\n";
 
         return new Response($xml, Response::HTTP_OK, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
@@ -279,7 +279,7 @@ final class DefaultController extends AbstractController
     {
         $focus = null;
         foreach (array_keys($errors) as $field) {
-            if ($field !== 'form') {
+            if ('form' !== $field) {
                 $focus = $field;
                 break;
             }
@@ -294,7 +294,7 @@ final class DefaultController extends AbstractController
         // A fresh timestamp would make a quick fix-and-resend look too fast.
         $submittedTimestamp = (string) $request->request->get('ts', '');
         $submittedSignature = (string) $request->request->get('ts_sig', '');
-        if ($submittedTimestamp !== ''
+        if ('' !== $submittedTimestamp
             && hash_equals($this->signTimestamp($submittedTimestamp), $submittedSignature)
             && time() - (int) $submittedTimestamp <= 7200
         ) {
@@ -312,8 +312,8 @@ final class DefaultController extends AbstractController
      */
     private function loadContent(string $name): array
     {
-        $path = $this->projectDir . '/config/content/' . $name . '.json';
-        if (is_file($path) === false) {
+        $path = $this->projectDir.'/config/content/'.$name.'.json';
+        if (false === is_file($path)) {
             return [];
         }
 
@@ -332,7 +332,7 @@ final class DefaultController extends AbstractController
         $timestamp = (string) $request->request->get('ts', '');
         $signature = (string) $request->request->get('ts_sig', '');
 
-        if ($timestamp === '' || hash_equals($this->signTimestamp($timestamp), $signature) === false) {
+        if ('' === $timestamp || false === hash_equals($this->signTimestamp($timestamp), $signature)) {
             return 'invalid';
         }
 
@@ -356,7 +356,7 @@ final class DefaultController extends AbstractController
     {
         $parts = explode('-', $slug);
 
-        if (\count($parts) !== 2 || !isset(self::PRINT_CAMPAIGNS[$parts[0]])) {
+        if (2 !== \count($parts) || !isset(self::PRINT_CAMPAIGNS[$parts[0]])) {
             return null;
         }
 

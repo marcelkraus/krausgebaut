@@ -66,7 +66,7 @@ final class ContentTest extends WebTestCase
 
         self::assertLessThanOrEqual(1, \count($hervorgehoben), 'At most one service is featured');
 
-        if ($hervorgehoben === []) {
+        if ([] === $hervorgehoben) {
             return;
         }
 
@@ -82,7 +82,7 @@ final class ContentTest extends WebTestCase
         $client = static::createClient();
         $client->request('GET', '/');
 
-        $vorhanden = self::inhalt('testimonials.json') !== [];
+        $vorhanden = [] !== self::inhalt('testimonials.json');
 
         if ($vorhanden) {
             self::assertSelectorExists('blockquote');
@@ -120,7 +120,7 @@ final class ContentTest extends WebTestCase
      */
     private static function inhalt(string $datei): array
     {
-        $pfad = \dirname(__DIR__, 2) . '/config/content/' . $datei;
+        $pfad = \dirname(__DIR__, 2).'/config/content/'.$datei;
         $rohdaten = json_decode((string) file_get_contents($pfad), true);
 
         return \is_array($rohdaten) ? $rohdaten : [];

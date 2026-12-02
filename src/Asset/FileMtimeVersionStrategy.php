@@ -22,13 +22,13 @@ final class FileMtimeVersionStrategy implements VersionStrategyInterface
     {
         $mtime = @filemtime($this->publicDir.'/'.ltrim($path, '/'));
 
-        return $mtime === false ? '' : (string) $mtime;
+        return false === $mtime ? '' : (string) $mtime;
     }
 
     public function applyVersion(string $path): string
     {
         $version = $this->getVersion($path);
 
-        return $version === '' ? $path : $path.'?v='.$version;
+        return '' === $version ? $path : $path.'?v='.$version;
     }
 }

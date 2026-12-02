@@ -13,7 +13,7 @@ final class SecurityHeadersListener
 {
     public function __invoke(ResponseEvent $event): void
     {
-        if ($event->isMainRequest() === false) {
+        if (false === $event->isMainRequest()) {
             return;
         }
 

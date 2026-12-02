@@ -57,16 +57,16 @@
 
     {% set home = path('app_homepage') %}
     {% set nav_items = [
-        { label: 'Leistungen', href: home ~ '#leistungen' },
-        { label: 'Referenzen', href: home ~ '#referenzen' },
-        { label: 'Arbeitsweise', href: home ~ '#arbeitsweise' }
+        {label: 'Leistungen', href: home ~ '#leistungen'},
+        {label: 'Referenzen', href: home ~ '#referenzen'},
+        {label: 'Arbeitsweise', href: home ~ '#arbeitsweise'},
     ] %}
 
     <header class="fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-white/90 backdrop-blur-sm">
         {# A fixed first column from lg gives both siblings the same navigation edge. #}
         <div class="mx-auto grid h-20 max-w-6xl grid-cols-[auto_1fr_auto] lg:grid-cols-[10rem_1fr_auto] items-center gap-6 px-6 lg:px-8">
             <a href="{{ path('app_homepage') }}" class="inline-flex items-center" aria-label="Startseite">
-                {{ include('partials/_logo.html.twig', { class: 'h-9 w-auto' }) }}
+                {{ include('partials/_logo.html.twig', {class: 'h-9 w-auto'}) }}
             </a>
 
             <nav class="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
@@ -76,7 +76,7 @@
             </nav>
 
             <div class="col-start-3 flex items-center justify-self-end gap-3">
-                <a href="{{ path('app_homepage') }}#kontakt" class="{{ include('partials/_button_class.html.twig', { size: 'compact' }, with_context = false) }}">
+                <a href="{{ path('app_homepage') }}#kontakt" class="{{ include('partials/_button_class.html.twig', {size: 'compact'}, with_context: false) }}">
                     <span class="sm:hidden">{{ icons.icon('mail', 'h-5 w-5') }}</span>
                     <span class="sr-only sm:not-sr-only">Jetzt anfragen</span>
                 </a>
@@ -93,7 +93,7 @@
                 {% for item in nav_items %}
                     <a href="{{ item.href }}" class="border-b border-neutral-100 py-3 font-mono text-sm uppercase tracking-[0.15em] text-neutral-600 hover:text-accent-on-light" data-menu-link>{{ item.label }}</a>
                 {% endfor %}
-                <a href="{{ path('app_homepage') }}#kontakt" class="{{ include('partials/_button_class.html.twig', {}, with_context = false) }} mt-4 mb-3 justify-center" data-menu-link>Jetzt anfragen</a>
+                <a href="{{ path('app_homepage') }}#kontakt" class="{{ include('partials/_button_class.html.twig', {}, with_context: false) }} mt-4 mb-3 justify-center" data-menu-link>Jetzt anfragen</a>
             </nav>
         </div>
     </header>
@@ -106,7 +106,7 @@
         <div class="mx-auto max-w-6xl px-6 py-16 lg:px-8">
             <div class="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
                 <div>
-                    {{ include('partials/_logo.html.twig', { class: 'h-9 w-auto text-white', mono: true }) }}
+                    {{ include('partials/_logo.html.twig', {class: 'h-9 w-auto text-white', mono: true}) }}
                     <p class="mt-5 max-w-xs text-sm leading-relaxed">{{ block('brand_description') }}</p>
                 </div>
 

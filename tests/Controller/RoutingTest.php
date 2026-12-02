@@ -68,9 +68,9 @@ final class RoutingTest extends WebTestCase
     {
         foreach (DefaultController::PRINT_EDITIONS as $prefix => $codes) {
             foreach ($codes as $code) {
-                $query = 'mtm_campaign=' . DefaultController::PRINT_CAMPAIGNS[$prefix] . '&mtm_medium=print&mtm_kwd=' . $code;
+                $query = 'mtm_campaign='.DefaultController::PRINT_CAMPAIGNS[$prefix].'&mtm_medium=print&mtm_kwd='.$code;
 
-                yield $prefix . '-' . $code => [$prefix . '-' . $code, $query];
+                yield $prefix.'-'.$code => [$prefix.'-'.$code, $query];
             }
         }
     }
@@ -80,9 +80,9 @@ final class RoutingTest extends WebTestCase
     {
         $client = static::createClient();
 
-        $client->request('GET', '/s/' . $slug);
+        $client->request('GET', '/s/'.$slug);
 
-        self::assertResponseRedirects('/?' . $query, 302);
+        self::assertResponseRedirects('/?'.$query, 302);
     }
 
     /**
@@ -104,7 +104,7 @@ final class RoutingTest extends WebTestCase
 
         $client->request('GET', $path);
 
-        self::assertResponseRedirects('/?' . $query, 302);
+        self::assertResponseRedirects('/?'.$query, 302);
     }
 
     /**

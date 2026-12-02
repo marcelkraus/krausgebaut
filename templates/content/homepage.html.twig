@@ -36,17 +36,17 @@
 {% block content %}
     <section id="start" class="relative isolate overflow-hidden border-b border-neutral-200 bg-neutral-50">
         <div class="pointer-events-none absolute -right-28 top-1/2 -z-10 hidden -translate-y-1/2 text-accent-on-light/[0.07] lg:block">
-            {{ include('partials/_gear.html.twig', { class: 'h-[42rem] w-auto' }) }}
+            {{ include('partials/_gear.html.twig', {class: 'h-[42rem] w-auto'}) }}
         </div>
 
         <div class="mx-auto max-w-6xl px-6 pt-40 pb-24 lg:px-8 lg:pt-48 lg:pb-28">
             <div class="max-w-3xl animate-rise">
-                {{ include('partials/_eyebrow.html.twig', { text: 'Internet- & IT-Dienstleistungen' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'Internet- & IT-Dienstleistungen'}) }}
                 <h1 class="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight text-neutral-900 sm:text-6xl lg:text-7xl">Gute Software entsteht mit Persönlichkeit.</h1>
                 <p class="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">krausgebaut, das ist Marcel Kraus – Softwareentwickler iOS/Web und Internet- &amp; IT-Dienstleister aus Erftstadt bei Köln.</p>
                 <p class="mt-4 max-w-xl text-lg leading-relaxed text-neutral-600">Von der Website über native iOS-Apps bis zur IT vor Ort: Ich bin Ihr Ansprechpartner.</p>
                 <div class="mt-10 flex flex-wrap items-center gap-4">
-                    <a href="#kontakt" class="{{ include('partials/_button_class.html.twig', {}, with_context = false) }}">Jetzt anfragen</a>
+                    <a href="#kontakt" class="{{ include('partials/_button_class.html.twig', {}, with_context: false) }}">Jetzt anfragen</a>
                     <a href="#leistungen" class="group inline-flex items-center gap-2 px-2 py-3.5 font-mono text-sm uppercase tracking-[0.15em] text-neutral-600 transition-colors hover:text-accent-on-light">
                         Leistungen ansehen
                         <span class="transition-transform group-hover:translate-x-1">{{ icons.icon('arrow', 'h-4 w-4') }}</span>
@@ -54,10 +54,10 @@
                 </div>
 
                 {% set facts = [
-                    { label: 'Region', value: 'Rhein-Erft-Kreis' },
-                    { label: 'Erfahrung IT', value: '~30 Jahre' },
-                    { label: 'Erfahrung Web', value: '~20 Jahre' },
-                    { label: 'Erfahrung iOS', value: '~10 Jahre' }
+                    {label: 'Region', value: 'Rhein-Erft-Kreis'},
+                    {label: 'Erfahrung IT', value: '~30 Jahre'},
+                    {label: 'Erfahrung Web', value: '~20 Jahre'},
+                    {label: 'Erfahrung iOS', value: '~10 Jahre'},
                 ] %}
                 <dl class="mt-14 flex flex-wrap gap-3">
                     {% for fact in facts %}
@@ -74,7 +74,7 @@
     <section id="leistungen" class="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:py-32">
         <div class="grid gap-12 lg:grid-cols-[22rem_1fr] lg:gap-16">
             <div class="lg:sticky lg:top-28 lg:self-start">
-                {{ include('partials/_eyebrow.html.twig', { text: 'Leistungen' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'Leistungen'}) }}
                 <h2 class="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl lg:text-3xl">Nicht von A–Z. Aber von C wie Code bis W wie Workshop.</h2>
                 <p class="mt-5 text-base leading-relaxed text-neutral-600">Ich biete ein breites, aber ehrliches Spektrum: professionelle Softwareentwicklung im privaten oder Business-Umfeld genauso wie eine greif- und bezahlbare IT-Unterstützung aus der Nachbarschaft.</p>
                 <p class="mt-4 text-base leading-relaxed text-neutral-600">Und das alles aus einer Hand.</p>
@@ -88,7 +88,7 @@
                             <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
                                 <h3 class="font-display text-lg font-bold text-neutral-900">{{ service.title }}</h3>
                                 {% if service.tag is defined %}
-                                    {{ include('partials/_badge.html.twig', { text: service.tag }) }}
+                                    {{ include('partials/_badge.html.twig', {text: service.tag}) }}
                                 {% endif %}
                             </div>
                             <p class="mt-3 text-sm leading-relaxed text-neutral-600">{{ service.text }}</p>
@@ -103,12 +103,12 @@
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <h3 class="font-display text-xl font-bold text-neutral-900">{{ service.title }}</h3>
                         {% if service.tag is defined %}
-                            {{ include('partials/_badge.html.twig', { text: service.tag }) }}
+                            {{ include('partials/_badge.html.twig', {text: service.tag}) }}
                         {% endif %}
                     </div>
                     <p class="mt-2 max-w-2xl text-base leading-relaxed text-neutral-600">{{ service.text }}</p>
                 </div>
-                <a href="#kontakt" class="{{ include('partials/_button_class.html.twig', { size: 'compact' }, with_context = false) }} group shrink-0">
+                <a href="#kontakt" class="{{ include('partials/_button_class.html.twig', {size: 'compact'}, with_context: false) }} group shrink-0">
                     Anfragen <span class="transition-transform group-hover:translate-x-1">{{ icons.icon('arrow', 'h-4 w-4') }}</span>
                 </a>
             </div>
@@ -121,7 +121,7 @@
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-[20rem_1fr] lg:gap-16 lg:px-8 lg:py-32">
             <img class="aspect-square w-full max-w-xs rounded-xl border border-neutral-200 object-cover lg:max-w-none" src="{{ asset('images/marcel.jpg') }}" alt="Marcel Kraus" loading="lazy">
             <div class="max-w-2xl">
-                {{ include('partials/_eyebrow.html.twig', { text: 'Über mich' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'Über mich'}) }}
                 <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Der Kraus hinter krausgebaut.</h2>
                 <p class="mt-6 text-lg leading-relaxed text-neutral-600">Mein Name ist Marcel Kraus. Seit rund 30 Jahren beschäftige ich mich mit IT, seit rund 20 Jahren mit dem Web und seit rund 10 Jahren mit Apps für iPhone &amp; Co.</p>
                 <p class="mt-6 text-lg leading-relaxed text-neutral-600">Zuletzt war ich hauptberuflich iOS-Entwickler in Bonn; nebenberuflich habe ich 25 Jahre lang Websites, Apps und IT-Lösungen für meine Kunden gebaut. Jetzt bin ich hauptberuflich ganz für Sie da – mit derselben Sorgfalt, mit der ich meine eigenen digitalen Produkte baue und betreibe.</p>
@@ -133,7 +133,7 @@
     <section id="arbeitsweise" class="border-y border-neutral-200 bg-neutral-100">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-32">
             <div>
-                {{ include('partials/_eyebrow.html.twig', { text: 'Arbeitsweise' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'Arbeitsweise'}) }}
                 <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Engagement ist Haltung, kein Zufall.</h2>
                 <p class="mt-6 text-lg leading-relaxed text-neutral-600">„krausgebaut“ heißt: Sie sprechen immer mit dem, der es baut – und der Ihr Projekt zu seinem macht.</p>
                 <p class="mt-6 text-lg leading-relaxed text-neutral-600">Keine Warteschleife, kein Agentur-Sprech und keine Weitergabe an ein anonymes Team an einem anderen Ort. Ich höre Ihnen zu, denke mit und liefere ein sauberes Handwerk, auf das man sich verlassen kann.</p>
@@ -141,10 +141,10 @@
             <ul class="grid gap-6 sm:grid-cols-2">
                 {# `note` holds the word alone, so the copy carries no inline markup. #}
                 {% set principles = [
-                    { title: 'Ein Ansprechpartner', text: 'Vom ersten Gespräch, über den Launch des Projekts und danach.', note: 'persönlich.' },
-                    { title: 'Sauberes Handwerk', text: 'Saubere Arbeit, klare Dokumentation und definierte Übergaben.', note: 'hochwertig.' },
-                    { title: 'Direkte Kommunikation', text: 'Kurze Wege, schnelle Antworten, Klartext statt Buzzwords.', note: 'einfach.' },
-                    { title: 'Beratung auf Augenhöhe', text: 'Den Nutzen im Blick, auch wenn dies mal ein „Nein“ erfordert.', note: 'ehrlich.' }
+                    {title: 'Ein Ansprechpartner', text: 'Vom ersten Gespräch, über den Launch des Projekts und danach.', note: 'persönlich.'},
+                    {title: 'Sauberes Handwerk', text: 'Saubere Arbeit, klare Dokumentation und definierte Übergaben.', note: 'hochwertig.'},
+                    {title: 'Direkte Kommunikation', text: 'Kurze Wege, schnelle Antworten, Klartext statt Buzzwords.', note: 'einfach.'},
+                    {title: 'Beratung auf Augenhöhe', text: 'Den Nutzen im Blick, auch wenn dies mal ein „Nein“ erfordert.', note: 'ehrlich.'},
                 ] %}
                 {% for principle in principles %}
                     <li class="rounded-xl border border-neutral-200 bg-white p-6">
@@ -159,20 +159,20 @@
 
     <section id="referenzen" class="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:py-32">
         <div class="max-w-2xl">
-            {{ include('partials/_eyebrow.html.twig', { text: 'Referenzen' }) }}
+            {{ include('partials/_eyebrow.html.twig', {text: 'Referenzen'}) }}
             <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Gebautes im Einsatz.</h2>
             <p class="mt-5 text-lg leading-relaxed text-neutral-600">Ob eigene Angebote oder die Projekte meiner Kunden – nachfolgend eine Auswahl von Websites &amp; Apps, die sich im produktiven Einsatz befinden.</p>
         </div>
 
         <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {% for reference in references %}
-                {% set href = reference.hatDetailseite ? path('app_case_study', { slug: reference.slug }) : (reference.url ?? null) %}
+                {% set href = reference.hatDetailseite ? path('app_case_study', {slug: reference.slug}) : (reference.url ?? null) %}
                 <article class="flex flex-col rounded-xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-lg hover:shadow-neutral-200/60">
                     <span class="font-mono text-[0.625rem] uppercase tracking-[0.15em] text-accent-on-light">{{ reference.kategorie }}</span>
                     <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
                         <h3 class="font-display text-xl font-bold text-neutral-900">{{ reference.title }}</h3>
                         {% if reference.tag is defined %}
-                            {{ include('partials/_badge.html.twig', { text: reference.tag }) }}
+                            {{ include('partials/_badge.html.twig', {text: reference.tag}) }}
                         {% endif %}
                     </div>
                     <p class="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.15em] text-neutral-500">{{ reference.kunde }}</p>
@@ -180,7 +180,7 @@
                     {% if reference.stack is defined and reference.stack %}
                         <ul class="mt-5 flex flex-wrap gap-2">
                             {% for tag in reference.stack %}
-                                <li class="{{ include('partials/_tag_class.html.twig', {}, with_context = false) }}">{{ tag }}</li>
+                                <li class="{{ include('partials/_tag_class.html.twig', {}, with_context: false) }}">{{ tag }}</li>
                             {% endfor %}
                         </ul>
                     {% endif %}
@@ -207,15 +207,15 @@
     <section id="ablauf" class="border-y border-neutral-200 bg-neutral-950">
         <div class="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
             <div class="max-w-2xl">
-                {{ include('partials/_eyebrow.html.twig', { text: 'Ablauf', tone: 'dark' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'Ablauf', tone: 'dark'}) }}
                 <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">In drei Schritten zum Ergebnis.</h2>
             </div>
 
             <ol class="mt-14 grid gap-10 md:grid-cols-3">
                 {% set steps = [
-                    { no: '01', title: 'Sie haben die Idee.', text: 'Ob ein fertiges Konzept, eine grobe Vorstellung oder nur ein Problem, das gelöst werden soll.', note: 'Sie schildern – ich höre zu.' },
-                    { no: '02', title: 'Ich bin dran.', text: 'Ob Website, App oder Ihre IT vor Ort. Mit einem transparenten Angebot vorab und regelmäßigen Updates.', note: 'Ein Ansprechpartner – kein Team im Nebel.' },
-                    { no: '03', title: 'Es läuft.', text: 'Eine saubere Übergabe mit Dokumentation, auf Wunsch bleibe ich mit einem Servicevertrag für Betrieb & Wartung an Bord.', note: 'Gebaut, übergeben – und betreut.' }
+                    {no: '01', title: 'Sie haben die Idee.', text: 'Ob ein fertiges Konzept, eine grobe Vorstellung oder nur ein Problem, das gelöst werden soll.', note: 'Sie schildern – ich höre zu.'},
+                    {no: '02', title: 'Ich bin dran.', text: 'Ob Website, App oder Ihre IT vor Ort. Mit einem transparenten Angebot vorab und regelmäßigen Updates.', note: 'Ein Ansprechpartner – kein Team im Nebel.'},
+                    {no: '03', title: 'Es läuft.', text: 'Eine saubere Übergabe mit Dokumentation, auf Wunsch bleibe ich mit einem Servicevertrag für Betrieb & Wartung an Bord.', note: 'Gebaut, übergeben – und betreut.'},
                 ] %}
                 {% for step in steps %}
                     <li class="border-t-2 border-white/25 pt-5">
@@ -233,7 +233,7 @@
         <section id="stimmen" class="border-y border-neutral-200 bg-neutral-100">
             <div class="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:py-32">
                 <div class="max-w-2xl">
-                    {{ include('partials/_eyebrow.html.twig', { text: 'Kundenstimmen' }) }}
+                    {{ include('partials/_eyebrow.html.twig', {text: 'Kundenstimmen'}) }}
                     <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Was meine Kundinnen und Kunden sagen.</h2>
                 </div>
                 <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -254,7 +254,7 @@
     <section id="kontakt" class="bg-neutral-50">
         <div class="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:py-32">
             <div class="max-w-2xl">
-                {{ include('partials/_eyebrow.html.twig', { text: 'Kontakt' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'Kontakt'}) }}
                 <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">Jetzt anfragen.</h2>
                 <p class="mt-5 text-lg leading-relaxed text-neutral-600">Erzählen Sie mir von Ihrer Idee oder Ihrem Anliegen – am schnellsten geht es über das Formular. Gerne auch für ein persönliches Gespräch.</p>
             </div>
@@ -299,7 +299,7 @@
                             </div>
                         </div>
                     {% else %}
-                        {{ include('partials/_contact_form.html.twig', { errors: contact_errors, old: contact_old, contact_timestamp: contact_timestamp, contact_timestamp_signature: contact_timestamp_signature, focus: contact_focus }) }}
+                        {{ include('partials/_contact_form.html.twig', {errors: contact_errors, old: contact_old, contact_timestamp: contact_timestamp, contact_timestamp_signature: contact_timestamp_signature, focus: contact_focus}) }}
                     {% endif %}
                 </div>
             </div>
@@ -310,7 +310,7 @@
         <div class="pointer-events-none absolute -right-32 -top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-brand-krausgedruckt/20 blur-[120px]"></div>
         <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-20 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8 lg:py-24">
             <div class="max-w-2xl">
-                {{ include('partials/_eyebrow.html.twig', { text: 'krausgedruckt', tone: 'krausgedruckt' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'krausgedruckt', tone: 'krausgedruckt'}) }}
                 <h2 class="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Sie möchten Ihre Idee in der Hand halten? 3D-Druck mache ich auch.</h2>
                 <p class="mt-5 text-lg leading-relaxed text-neutral-400">Neben Bits und Bytes mache ich auch mit <strong>krausgedruckt</strong> Ihre Ideen greifbar. Ich fertige individuelle Teile mit dem 3D-Drucker – ob Prototypen, Werkzeuge, Dekoartikel oder etwas völlig anderes.</p>
             </div>

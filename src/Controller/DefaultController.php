@@ -55,9 +55,11 @@ final class DefaultController extends AbstractController
     }
 
     #[Route('/', name: 'app_homepage', methods: ['GET'])]
-    public function homepage(): Response
+    public function homepage(Request $request): Response
     {
-        return $this->renderHomepage();
+        return $this->renderHomepage([
+            'contact_card_offered' => self::PRINT_CAMPAIGNS['bc'] === $request->query->get('mtm_campaign'),
+        ]);
     }
 
     #[Route('/referenzen/{slug}', name: 'app_case_study', methods: ['GET'], requirements: ['slug' => '[a-z0-9-]+'])]
@@ -253,6 +255,7 @@ final class DefaultController extends AbstractController
         $timestamp = (string) time();
 
         $response = $this->render('content/homepage.html.twig', array_merge([
+            'contact_card_offered' => false,
             'contact_errors' => [],
             'contact_focus' => null,
             'contact_old' => [],

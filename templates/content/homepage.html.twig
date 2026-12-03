@@ -41,6 +41,12 @@
 
         <div class="mx-auto max-w-6xl px-6 pt-40 pb-24 lg:px-8 lg:pt-48 lg:pb-28">
             <div class="max-w-3xl animate-rise">
+                {% if contact_card_offered %}
+                    <div class="mb-10 flex flex-col items-start gap-4 rounded-xl border border-neutral-200 bg-white p-5">
+                        <p class="leading-relaxed text-neutral-700">Danke für den Scan meiner Visitenkarte. Speichern Sie meinen Kontakt direkt in Ihrem Adressbuch.</p>
+                        <a href="{{ path('app_contact_card') }}" class="{{ include('partials/_button_class.html.twig', {size: 'compact'}, with_context: false) }}">Kontakt speichern</a>
+                    </div>
+                {% endif %}
                 {{ include('partials/_eyebrow.html.twig', {text: 'Internet- & IT-Dienstleistungen'}) }}
                 <h1 class="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight text-neutral-900 sm:text-6xl lg:text-7xl">Gute Software entsteht mit Persönlichkeit.</h1>
                 <p class="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">krausgebaut, das ist Marcel Kraus – Softwareentwickler iOS/Web und Internet- &amp; IT-Dienstleister aus Erftstadt bei Köln.</p>

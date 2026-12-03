@@ -131,8 +131,9 @@
 
             <div class="mt-14 flex flex-col gap-4 border-t border-neutral-800 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
                 <p class="font-mono uppercase tracking-[0.15em] text-neutral-400">© {{ 'now'|date('Y') }} krausgebaut von Marcel Kraus</p>
-                <nav class="flex gap-6" aria-label="Rechtliches">
+                <nav class="flex flex-wrap gap-x-6" aria-label="Rechtliches">
                     <a href="{{ path('app_review') }}" class="py-2 transition-colors hover:text-white">Bewerten</a>
+                    <a href="{{ path('app_contact_card') }}" class="py-2 transition-colors hover:text-white">Kontakt speichern</a>
                     <a href="{{ path('app_imprint') }}" class="py-2 transition-colors hover:text-white">Impressum</a>
                     <a href="{{ path('app_data_privacy') }}" class="py-2 transition-colors hover:text-white">Datenschutz</a>
                 </nav>

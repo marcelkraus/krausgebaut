@@ -69,6 +69,11 @@ async function* pages(page, base) {
             if (probe.status() >= 300 && probe.status() < 400) {
                 continue;
             }
+
+            // A download such as the contact card would abort the navigation.
+            if (!(probe.headers()['content-type'] ?? '').startsWith('text/html')) {
+                continue;
+            }
         }
 
         const response = await page.goto(url);
